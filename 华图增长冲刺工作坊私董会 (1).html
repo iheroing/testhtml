@@ -1,0 +1,1621 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="华图增长冲刺工作坊私董会">
+    <meta name="author" content="吴小卫">
+    <title>华图增长冲刺工作坊私董会</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --primary-red: #C53030; --primary-red-rgb: 197, 48, 48; --elegant-gray: #A0AEC0; --deep-red: #9B2C2C; --light-red: #FEB2B2; --dark-gray: #718096; --light-gray: #E2E8F0; --white: #FFFFFF; --black: #1A202C; --near-black: #2D3748; --bg-light: #F7FAFC; --bg-warm: #FFFAF0; --font-serif: 'Noto Serif SC', 'Source Han Serif SC', serif; --font-sans: 'Noto Sans SC', 'Source Han Sans SC', sans-serif; --spacing-sm: 0.5rem; --spacing-md: 1rem; --spacing-lg: 1.5rem; --spacing-xl: 2rem; --spacing-2xl: 3rem; --radius-md: 8px; --radius-lg: 12px; --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.1); --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.12); --transition-normal: 0.3s ease-out; --emphasis-bg: rgba(197, 48, 48, 0.08); --emphasis-border: rgba(197, 48, 48, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { font-family: var(--font-sans); color: var(--near-black); background-color: var(--bg-light); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow: hidden; cursor: default; }
+        h1, h2, h3, h4 { font-family: var(--font-serif); margin-bottom: var(--spacing-lg); color: var(--near-black); }
+        h1 { font-size: clamp(2rem, 5vw, 3.5rem); } h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); border-bottom: 2px solid var(--light-gray); padding-bottom: 0.5rem; } h3 { font-size: clamp(1.25rem, 3vw, 2rem); }
+        p { margin-bottom: 1.5rem; line-height: 1.8; font-size: clamp(1rem, 2vw, 1.3rem); }
+        ul, ol { padding-left: 2rem; line-height: 1.8; }
+        ul li, ol li { margin-bottom: 0.5rem; font-size: clamp(1rem, 2vw, 1.2rem); }
+        .subtle-emphasis { color: var(--primary-red); font-weight: 500; } .key-highlight { background: var(--emphasis-bg); padding: 0.15em 0.3em; border-radius: 3px; font-weight: 500; border-bottom: 1px solid var(--emphasis-border); } .concept-highlight { position: relative; font-weight: 500; } .concept-highlight::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--primary-red), transparent); opacity: 0.3; }
+        .hidden { display: none !important; }
+
+        .presentation-container { width: 100vw; height: 100vh; position: relative; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: clamp(2rem, 5vh, 4rem) clamp(1rem, 3vw, 3rem); display: none; flex-direction: column; align-items: center; justify-content: flex-start; background-color: var(--bg-light); transition: opacity 0.5s ease-in-out; overflow: hidden; }
+        .slide.active-slide { display: flex; z-index: 1; }
+        .slide-content { width: 100%; max-width: min(1200px, 90vw); max-height: 85vh; overflow-y: auto; padding: clamp(1rem, 2vw, 2rem); scrollbar-width: thin; scrollbar-color: var(--primary-red) transparent; scroll-behavior: smooth; }
+        .slide-content::-webkit-scrollbar { width: 6px; } .slide-content::-webkit-scrollbar-track { background: transparent; } .slide-content::-webkit-scrollbar-thumb { background: var(--primary-red); border-radius: 3px; }
+        .title-slide { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 100vh; }
+        .title-slide .slide-content { display: flex; flex-direction: column; justify-content: center; align-items: center; max-height: none; overflow: visible; padding: 2rem; }
+        .scroll-reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; } .scroll-reveal.revealed { opacity: 1; transform: translateY(0); }
+        
+        .slide-logo { 
+            position: absolute; 
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5; 
+            height: 35px;
+        }
+        .slide-logo img { 
+            height: 100%; 
+            width: auto; 
+            display: block; 
+            opacity: 0.7; 
+            transition: opacity var(--transition-normal); 
+        }
+        .slide-logo img:hover { opacity: 1; }
+
+        .tech-gradient-text { background: linear-gradient(90deg, var(--primary-red) 0%, rgba(var(--primary-red-rgb), 0.6) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-fill-color: transparent; }
+        h2.tech-gradient-text, h3.tech-gradient-text { border-bottom: none; }
+        .academic-grid { display: grid; gap: clamp(1rem, 3vw, 2rem); } .academic-grid--dual { grid-template-columns: 1fr 1fr; } .academic-grid--triple { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        @media (max-width: 768px) { .academic-grid--dual, .academic-grid--triple { grid-template-columns: 1fr; } }
+        .content-section { background: var(--white); border-radius: var(--radius-lg); padding: clamp(1rem, 3vw, 2rem); box-shadow: var(--shadow-card); margin-bottom: var(--spacing-xl); }
+        .content-section:last-child { margin-bottom: 0; }
+        .content-section--featured { border-top: 4px solid var(--primary-red); }
+        .text-center { text-align: center; } .accent-red { color: var(--primary-red); } .mt-xl { margin-top: var(--spacing-xl); } .mt-2xl { margin-top: var(--spacing-2xl); } .mb-sm { margin-bottom: var(--spacing-sm); } .mb-0 { margin-bottom: 0; }
+        .flex { display: flex; } .justify-between { justify-content: space-between; } .items-center { align-items: center; } .font-semibold { font-weight: 600; }
+        .research-title { font-size: clamp(2.5rem, 6vw, 4rem); }
+        .author-info { text-align: center; padding: var(--spacing-lg) 0; border-top: 1px solid var(--light-gray); border-bottom: 1px solid var(--light-gray); margin: var(--spacing-xl) 0; }
+        .author-name { font-size: clamp(1.25rem, 3vw, 1.75rem); color: var(--primary-red); }
+        .line-art-container { width: 100%; max-width: min(400px, 80vw); margin: var(--spacing-xl) auto; }
+        .line-art-container svg { width: 100%; height: auto; stroke-width: 1.5; stroke: var(--primary-red); fill: none; }
+        .icon-display { text-align: center; margin: var(--spacing-xl) 0; }
+        .icon-display i { font-size: clamp(3rem, 8vw, 6rem); color: var(--primary-red); margin-bottom: var(--spacing-md); }
+        .icon-text { font-size: clamp(1rem, 2.5vw, 1.2rem); color: var(--dark-gray); margin-top: var(--spacing-md); }
+        .divider { height: 1px; background: var(--light-gray); margin: var(--spacing-xl) 0; position: relative; }
+        .divider--decorative::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 3px; background: var(--primary-red); border-radius: 99px; }
+        .research-card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: clamp(1rem, 3vw, 2rem); transition: all var(--transition-normal); border-top: 4px solid var(--primary-red); }
+        .chart-container { min-height: clamp(200px, 30vh, 350px); display: flex; align-items: center; justify-content: center; background: var(--bg-light); border-radius: var(--radius-md); padding: clamp(1rem, 3vw, 2rem); text-align: center; margin: var(--spacing-lg) 0; border: 2px dashed var(--light-gray); }
+        .chart-placeholder { color: var(--dark-gray); line-height: 1.6; font-size: clamp(1rem, 2.5vw, 1.2rem); }
+        .citation-block { background: var(--bg-warm); border-left: 4px solid var(--primary-red); padding: clamp(1rem, 3vw, 1.5rem); font-style: italic; margin: var(--spacing-lg) 0; border-radius: 0 var(--radius-md) var(--radius-md) 0; } .citation-block__author { text-align: right; font-style: normal; font-weight: 600; margin-top: var(--spacing-md); }
+        .process-flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--spacing-lg); margin: var(--spacing-xl) 0; }
+        .process-step { background: var(--white); border: 2px solid var(--primary-red); border-radius: 50%; width: clamp(80px, 15vw, 120px); height: clamp(80px, 15vw, 120px); display: flex; align-items: center; justify-content: center; font-weight: 600; color: var(--primary-red); text-align: center; font-size: clamp(0.8rem, 2vw, 1rem); position: relative; }
+        .process-step:not(:last-child)::after { content: '→'; position: absolute; right: clamp(-25px, -5vw, -40px); color: var(--primary-red); font-size: clamp(1.5rem, 3vw, 2rem); }
+        @media (max-width: 768px) { .process-flow { flex-direction: column; } .process-step:not(:last-child)::after { content: '↓'; right: auto; bottom: clamp(-25px, -5vw, -40px); } }
+        .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-xl); margin: var(--spacing-xl) 0; }
+        @media (max-width: 768px) { .comparison-grid { grid-template-columns: 1fr; } }
+        .comparison-item { background: var(--white); border-radius: var(--radius-lg); padding: clamp(1rem, 3vw, 1.5rem); box-shadow: var(--shadow-card); }
+        .comparison-item h4 { color: var(--primary-red); margin-bottom: var(--spacing-md); font-size: clamp(1.1rem, 2.5vw, 1.3rem); }
+        .data-table { width: 100%; border-collapse: collapse; margin: var(--spacing-lg) 0; background: var(--white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-card); }
+        .data-table th, .data-table td { padding: clamp(0.5rem, 2vw, 1rem); text-align: left; border-bottom: 1px solid var(--light-gray); font-size: clamp(0.9rem, 2vw, 1rem); }
+        .data-table th { background: var(--primary-red); color: var(--white); font-weight: 600; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .case-study-block { background: var(--white); box-shadow: var(--shadow-card); border-radius: var(--radius-lg); padding: var(--spacing-lg); margin: var(--spacing-lg) 0; border-left: 4px solid var(--primary-red); }
+        .case-study-block p { margin-bottom: var(--spacing-sm); } .case-study-block p strong { color: var(--primary-red); font-family: var(--font-serif); margin-right: 0.5rem; }
+        .insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-md); margin: var(--spacing-lg) 0; }
+        .insight-item { background: var(--white); border-radius: var(--radius-md); padding: var(--spacing-md); box-shadow: var(--shadow-card); border-left: 3px solid var(--primary-red); }
+        .toc-list { list-style-type: none; padding-left: 0; counter-reset: toc-counter; }
+        .toc-list li { counter-increment: toc-counter; margin-bottom: 1rem; }
+        .toc-list li a { text-decoration: none; color: var(--near-black); font-size: clamp(1.1rem, 2.5vw, 1.3rem); display: flex; align-items: center; transition: all 0.2s ease; }
+        .toc-list li a::before { content: counter(toc-counter, decimal-leading-zero); font-family: var(--font-serif); font-weight: bold; font-size: 1.5rem; color: var(--primary-red); margin-right: 1.2rem; background: var(--emphasis-bg); padding: 0.2rem 0.6rem; border-radius: var(--radius-md); }
+        .toc-list li a:hover { color: var(--primary-red); transform: translateX(5px); }
+        .toc-list li a:hover::before { background: var(--primary-red); color: white; }
+
+        .no-print { }
+        .auto-hide-ui { opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+        .auto-hide-ui.show { opacity: 1; pointer-events: auto; }
+        .progress-bar-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 1020; background: var(--light-gray); } .progress-fill { height: 100%; background: var(--primary-red); width: 0; transition: width 0.3s ease; }
+        .slide-indicator { position: fixed; top: 20px; left: 20px; background: rgba(0,0,0,0.7); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: clamp(0.8rem, 2vw, 0.9rem); z-index: 1010; }
+        .navigation-controls { position: fixed; bottom: 20px; right: 20px; display: flex; gap: 1rem; z-index: 1010; }
+        .nav-btn { width: 56px; height: 56px; border-radius: 50%; background: var(--primary-red); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-elevated); transition: all 0.2s; }
+        .nav-btn:hover { transform: translateY(-2px); } .nav-btn:disabled { background: var(--elegant-gray); cursor: not-allowed; transform: none; } .nav-btn svg { width: 24px; height: 24px; }
+        .thumbnails-container-wrapper { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); max-width: 60vw; width: 100%; z-index: 1010; pointer-events: none; }
+        .thumbnails-container-wrapper::before, .thumbnails-container-wrapper::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40px; z-index: 2; pointer-events: none; opacity: var(--gradient-opacity, 0); transition: opacity 0.3s ease; }
+        .thumbnails-container-wrapper::before { left: 0; background: linear-gradient(to right, rgba(247, 250, 252, 1), rgba(247, 250, 252, 0)); opacity: var(--before-opacity, 0); }
+        .thumbnails-container-wrapper::after { right: 0; background: linear-gradient(to left, rgba(247, 250, 252, 1), rgba(247, 250, 252, 0)); opacity: var(--after-opacity, 0); }
+        .slide-thumbnails { display: flex; gap: 0.5rem; background: rgba(255, 255, 255, 0.95); padding: 0.5rem; border-radius: 99px; box-shadow: var(--shadow-card); max-width: 100%; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; position: relative; z-index: 1; pointer-events: auto; }
+        .slide-thumbnails::-webkit-scrollbar { display: none; }
+        .thumbnail-btn { width: 40px; height: 30px; border: 2px solid var(--light-gray); border-radius: var(--radius-md); background: white; cursor: pointer; transition: all 0.2s; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: var(--dark-gray); font-weight: 600; }
+        .thumbnail-btn.active { border-color: var(--primary-red); transform: translateY(-2px); }
+
+        .unified-tools { position: fixed; bottom: 20px; left: 20px; z-index: 1010; display: flex; flex-direction: column-reverse; align-items: center; gap: 8px; }
+        .tools-content-wrapper { display: flex; flex-direction: column; gap: 8px; background: rgba(255, 255, 255, 0.95); padding: 12px 8px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); transition: all 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(10px); width: auto; min-width: 64px; }
+        .unified-tools.is-open .tools-content-wrapper { max-height: 80vh; opacity: 1; transform: translateY(0); }
+        .tool-btn { width: 48px; height: 48px; border-radius: 50%; background: var(--white); border: 1px solid var(--light-gray); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--near-black); transition: all 0.2s ease; flex-shrink: 0; box-shadow: var(--shadow-card); margin: 0 auto; }
+        .tool-btn:hover { background: var(--light-gray); transform: scale(1.1); }
+        .tool-btn.active { background: var(--primary-red); color: white; }
+        #tools-toggle-btn { background: var(--primary-red); color: white; }
+        #tools-toggle-btn .fa-solid { transition: transform 0.3s ease; }
+        .unified-tools.is-open #tools-toggle-btn .fa-solid { transform: rotate(90deg); }
+        .tool-btn .fa-solid, .tool-btn svg { width: 22px; height: 22px; font-size: 1.1rem; }
+        .tool-btn .font-control { font-weight: bold; font-size: 1.5rem; line-height: 1; }
+        .tool-btn .fullscreen-icon--exit { display: none; }
+        .tools-content-wrapper hr { border: none; border-top: 1px solid var(--light-gray); width: 80%; margin: 4px auto; flex-shrink: 0; }
+
+        #drawingCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1000; pointer-events: none; cursor: crosshair; }
+        #drawingCanvas.active { pointer-events: auto; }
+        #laserPointer { position: fixed; width: 20px; height: 20px; background: rgba(255, 0, 0, 0.7); border-radius: 50%; border: 2px solid white; box-shadow: 0 0 10px red; z-index: 1005; pointer-events: none; transform: translate(-50%, -50%); display: none; }
+        #spotlightOverlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: radial-gradient(circle at 50% 50%, transparent 120px, rgba(0,0,0,0.8) 150px); z-index: 999; pointer-events: none; display: none; }
+        #blackoutScreen, #whiteoutScreen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 2000; background-color: var(--black); }
+        #whiteoutScreen { background-color: var(--white); }
+
+        @media print {
+            @page { size: A4; margin: 2cm 1.5cm; }
+            html, body { font-size: 11pt; color: #000; background: #fff; overflow: visible !important; height: auto !important; width: 100% !important; }
+            .no-print { display: none !important; }
+            .presentation-container { width: 100% !important; height: auto !important; }
+            .slide { display: block !important; position: relative !important; width: 100% !important; height: auto !important; padding: 0 0 1cm 0 !important; page-break-after: always; opacity: 1 !important; border-bottom: 1px solid #ddd; }
+            .slide:last-of-type { page-break-after: avoid; border-bottom: none; }
+            .slide-content { max-height: none !important; overflow: visible !important; padding: 0 !important; }
+            h1, h2, h3 { page-break-after: avoid; }
+            .content-section, .case-study-block, .comparison-grid, .data-table, .chart-container { page-break-inside: avoid; }
+            -webkit-print-color-adjust: exact; color-adjust: exact;
+        }
+    </style>
+</head>
+<body>
+    <div id="loadingIndicator" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--white); display: flex; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.5s ease;">
+        <div style="text-align: center;"><i class="fa-solid fa-gear fa-spin" style="font-size: 3rem; color: var(--primary-red);"></i><p style="margin-top: 1rem;">正在构建专业演示文稿...</p></div>
+    </div>
+    <div class="progress-bar-container no-print auto-hide-ui"><div class="progress-fill" id="progressBar"></div></div>
+    <div class="slide-indicator no-print auto-hide-ui" id="slideIndicator"><span class="current-slide">1</span> / <span class="total-slides">1</span></div>
+    <div id="unified-tools-panel" class="unified-tools no-print auto-hide-ui">
+        <div class="tools-content-wrapper">
+            <button id="laser-btn" class="tool-btn" title="激光笔 (L)"><i class="fa-solid fa-circle-dot"></i></button>
+            <button id="draw-btn" class="tool-btn" title="画笔 (D)"><i class="fa-solid fa-pen-nib"></i></button>
+            <button id="spotlight-btn" class="tool-btn" title="聚光灯 (S)"><i class="fa-solid fa-highlighter"></i></button>
+            <button id="eraser-btn" class="tool-btn" title="橡皮擦 (E)"><i class="fa-solid fa-eraser"></i></button>
+            <button id="clear-canvas-btn" class="tool-btn" title="清空笔记"><i class="fa-solid fa-trash-can"></i></button>
+            <hr>
+            <button id="font-decrease-btn" class="tool-btn" title="减小字体 (Ctrl+-)"><span class="font-control">-</span></button>
+            <button id="font-increase-btn" class="tool-btn" title="增大字体 (Ctrl+=)"><span class="font-control">+</span></button>
+            <button id="print-btn" class="tool-btn" title="打印/导出PDF (Ctrl+P)"><i class="fa-solid fa-print"></i></button>
+            <button id="fullscreen-btn" class="tool-btn" title="全屏 (F)"><i class="fa-solid fa-expand fullscreen-icon--enter"></i><i class="fa-solid fa-compress fullscreen-icon--exit"></i></button>
+        </div>
+        <button id="tools-toggle-btn" class="tool-btn" title="显示/隐藏工具栏"><i class="fa-solid fa-screwdriver-wrench"></i></button>
+    </div>
+
+    <main class="presentation-container" id="presentationContainer">
+        
+        <!-- Slide 1: Title Slide -->
+        <section class="slide title-slide">
+            <div class="slide-content">
+                <h1 class="research-title tech-gradient-text scroll-reveal">华图增长冲刺工作坊私董会</h1>
+                <div class="author-info scroll-reveal">
+                    <p class="author-name">讲师：吴小卫</p>
+                    <p style="color: var(--dark-gray); font-size: clamp(1rem, 2.5vw, 1.2rem); margin-top: 0.5rem;">2026年01月30日</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 2: 讲师介绍 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">讲师介绍</h2>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <div class="icon-display">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-center accent-red">吴小卫</h3>
+                    <p class="text-center" style="font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--dark-gray);">中国"<span class="key-highlight">商学院私董会第一人</span>"</p>
+                    <p class="text-center">专业从事私董会研究已超过<span class="subtle-emphasis">11年</span></p>
+                    <div class="divider divider--decorative"></div>
+                    <p class="mb-sm"><strong class="accent-red">现任：</strong></p>
+                    <ul>
+                        <li><span class="key-highlight">长江商学院</span>后E学堂课程导师</li>
+                        <li><span class="key-highlight">香港大学</span>经管学院商业领袖班导师</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 3: 核心贡献与课程体系 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">核心贡献与课程体系</h2>
+                <div class="academic-grid academic-grid--dual">
+                    <div class="content-section scroll-reveal">
+                        <h3 class="accent-red"><i class="fa-solid fa-star"></i> 核心贡献</h3>
+                        <p>首创将世界500强企业（GE、IBM）使用的<span class="key-highlight">行动学习</span>和<span class="key-highlight">私董会方法</span>在中国企业家平台和顶尖商学院落地</p>
+                        <p class="mb-0">使"<span class="subtle-emphasis">私董会</span>"一词在中国流行</p>
+                    </div>
+                    <div class="content-section scroll-reveal">
+                        <h3 class="accent-red"><i class="fa-solid fa-book"></i> 课程体系</h3>
+                        <ul>
+                            <li>《私董会微笑理论》课程</li>
+                            <li>《结构化思维》课程</li>
+                            <li>《商业模式画布和创新》课程</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 4: 服务客户 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">服务客户</h2>
+                <div class="content-section scroll-reveal">
+                    <div class="insights-grid">
+                        <div class="insight-item">长江商学院</div>
+                        <div class="insight-item">正和岛</div>
+                        <div class="insight-item">中石化</div>
+                        <div class="insight-item">国家电网</div>
+                        <div class="insight-item">香港大学</div>
+                        <div class="insight-item">腾讯</div>
+                        <div class="insight-item">海尔集团（A股600690）</div>
+                        <div class="insight-item">洋河集团（SZ002304）</div>
+                        <div class="insight-item">久大集团</div>
+                        <div class="insight-item">万德斯（SH688178）</div>
+                        <div class="insight-item">华图教育（831952）</div>
+                        <div class="insight-item">竞业达（A股003005）</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 5: 目录 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text text-center scroll-reveal">课程目录</h2>
+                <div class="content-section scroll-reveal">
+                    <ol class="toc-list">
+                        <li><a href="#"><span>教练式领导力</span></a></li>
+                        <li><a href="#"><span>提问的艺术</span></a></li>
+                        <li><a href="#"><span>聆听的艺术</span></a></li>
+                        <li><a href="#"><span>沟通的艺术</span></a></li>
+                        <li><a href="#"><span>私董会助力深度思考</span></a></li>
+                    </ol>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 6: 第一章节封面 -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="icon-display scroll-reveal">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <h1 class="research-title tech-gradient-text text-center scroll-reveal">第一章</h1>
+                <h2 class="text-center scroll-reveal" style="border-bottom: none;">教练式领导力</h2>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 7: 比尔·坎贝尔介绍 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">比尔·坎贝尔：硅谷万亿美元教练</h2>
+                <div class="citation-block scroll-reveal">
+                    <p>"比尔对谷歌的贡献，毫不夸张地说，是巨大的。如果没有他，我们可能只是一家普通的科技公司。"</p>
+                    <p class="citation-block__author">—— 埃里克·施密特（谷歌前CEO）</p>
+                </div>
+                <div class="content-section scroll-reveal">
+                    <p>比尔·坎贝尔（Bill Campbell）曾在<span class="key-highlight">苹果、谷歌、Intuit</span>以及硅谷众多初创公司担任教练</p>
+                    <p class="text-center" style="font-size: clamp(1.5rem, 3vw, 2rem); color: var(--primary-red); font-weight: bold; margin: var(--spacing-xl) 0;">他打造的团队和社区创造了超过<br><span style="font-size: clamp(2rem, 4vw, 3rem);">一万亿美元</span><br>的市值</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 8: 原则01 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="scroll-reveal"><span class="accent-red">原则01：</span>头衔让你成为管理者，员工让你成为领导者</h2>
+                <div class="content-section scroll-reveal">
+                    <p class="text-center" style="font-style: italic; font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--dark-gray); margin-bottom: var(--spacing-xl);">Your title makes you a manager, your people make you a leader.</p>
+                    <div class="divider divider--decorative"></div>
+                    <p style="font-size: clamp(1.2rem, 2.5vw, 1.5rem); line-height: 2;">要成为一个好的<span class="key-highlight">领导者</span>，首先需要成为一个优秀的<span class="key-highlight">管理者</span></p>
+                    <p class="text-center mt-xl" style="font-size: clamp(1.3rem, 3vw, 1.8rem); color: var(--primary-red); font-weight: 600;">赢得尊重，而不是要求尊重</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 9: 原则02 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="scroll-reveal"><span class="accent-red">原则02：</span>关键在于人</h2>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <p class="text-center" style="font-style: italic; font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--dark-gray); margin-bottom: var(--spacing-xl);">It's the people.</p>
+                    <div class="icon-display">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <p class="text-center" style="font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 2;">任何管理者的<span class="key-highlight">首要任务</span>是确保员工的<span class="subtle-emphasis">幸福</span>和<span class="subtle-emphasis">成功</span></p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 10: 原则03 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="scroll-reveal"><span class="accent-red">原则03：</span>会议从出差报告开始</h2>
+                <div class="content-section scroll-reveal">
+                    <p class="text-center mb-sm" style="font-style: italic; color: var(--dark-gray);">Start with trip reports.</p>
+                    <p>为了在团队成员之间建立和增进融洽的关系，可以在团队会议开始时分享<span class="key-highlight">出差报告</span>或其他与个人相关的<span class="key-highlight">非工作话题</span></p>
+                </div>
+                <div class="academic-grid academic-grid--dual">
+                    <div class="research-card scroll-reveal">
+                        <h4 class="accent-red">目的1</h4>
+                        <p class="mb-0">让团队成员把彼此看作<span class="subtle-emphasis">普通人</span>，了解彼此工作以外的生活</p>
+                    </div>
+                    <div class="research-card scroll-reveal">
+                        <h4 class="accent-red">目的2</h4>
+                        <p class="mb-0">让大家以有趣的方式参与进来，身份从"<span class="subtle-emphasis">专家</span>"变成"<span class="subtle-emphasis">普通人</span>"</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 11: 谷歌实践案例 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h3 class="tech-gradient-text scroll-reveal">实践案例：谷歌的全员会议</h3>
+                <div class="case-study-block scroll-reveal">
+                    <p><strong>背景：</strong>十多年来，埃里克·施密特都会在<span class="key-highlight">周一下午1点</span>召开每周一次的全员会议</p>
+                    <p><strong>做法：</strong>会议开始时，他首先会问大家周末做了什么，如果有人刚出差回来，就让他们分享出差见闻</p>
+                    <p class="mb-0"><strong>结果：</strong>"这种做法带来了<span class="subtle-emphasis">切切实实的改变</span>。会议的整个氛围都因此不一样了。"</p>
+                </div>
+                <div class="content-section scroll-reveal">
+                    <h4 class="accent-red">变体实践</h4>
+                    <ul>
+                        <li><strong>迪克·科斯托洛</strong>（Twitter前CEO）："一开始我觉得这太奇怪了，但它确实带来了切切实实的改变。"</li>
+                        <li><strong>玛丽莎·梅耶尔</strong>（雅虎前CEO）：全员会议以<span class="key-highlight">互道感谢</span>开始</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 12: 原则04-06 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">核心管理原则</h2>
+                <div class="insights-grid scroll-reveal">
+                    <div class="research-card">
+                        <h4 class="accent-red">原则04</h4>
+                        <h4>白板上的5个词</h4>
+                        <p>为一对一会议设定结构，并花时间准备</p>
+                    </div>
+                    <div class="research-card">
+                        <h4 class="accent-red">原则05</h4>
+                        <h4>最佳方案，而非共识</h4>
+                        <p>运行决策流程，听取所有观点，必要时打破僵局</p>
+                    </div>
+                    <div class="research-card">
+                        <h4 class="accent-red">原则06</h4>
+                        <h4>基于第一性原理领导</h4>
+                        <p>定义不可变真理，并根据这些原则指导决策</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 13: 原则07-09 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">人才与创新管理</h2>
+                <div class="academic-grid academic-grid--triple scroll-reveal">
+                    <div class="content-section">
+                        <h3 class="accent-red">原则07</h3>
+                        <h4>管理异常天才</h4>
+                        <p class="mb-0">表现出色但难以相处的团队成员，只要行为不违反道德且价值超过成本，就应该被<span class="key-highlight">容忍甚至保护</span></p>
+                    </div>
+                    <div class="content-section">
+                        <h3 class="accent-red">原则08</h3>
+                        <h4>钱不仅仅是钱</h4>
+                        <p class="mb-0">给员工良好的薪酬体现了<span class="subtle-emphasis">爱和尊重</span>，并将他们与公司目标紧密联系</p>
+                    </div>
+                    <div class="content-section">
+                        <h3 class="accent-red">原则09</h3>
+                        <h4>创新是疯狂的人拥有地位的地方</h4>
+                        <p class="mb-0">公司的目的是将<span class="key-highlight">产品愿景</span>变为现实</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 14: 原则10-11 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">教练的艺术</h2>
+                <div class="academic-grid academic-grid--dual">
+                    <div class="content-section content-section--featured scroll-reveal">
+                        <h3 class="accent-red">原则10：建立信任的包围圈</h3>
+                        <ul>
+                            <li><span class="key-highlight">专注聆听</span></li>
+                            <li>保持完全的<span class="key-highlight">坦诚</span></li>
+                            <li>通过<span class="subtle-emphasis">比员工更相信他们自己</span>来传播勇气</li>
+                        </ul>
+                    </div>
+                    <div class="content-section content-section--featured scroll-reveal">
+                        <h3 class="accent-red">原则11：只指导那些愿意被指导的人</h3>
+                        <p>愿意被指导的特质：</p>
+                        <ul>
+                            <li><span class="key-highlight">诚实</span></li>
+                            <li><span class="key-highlight">谦逊</span></li>
+                            <li><span class="key-highlight">坚持和努力工作</span>的意愿</li>
+                            <li>对<span class="key-highlight">学习保持开放</span>态度</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 15: 乔纳森的面试案例 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h3 class="tech-gradient-text scroll-reveal">深度案例：乔纳森的面试</h3>
+                <div class="case-study-block scroll-reveal">
+                    <p><strong>时间：</strong>2002年1月</p>
+                    <p><strong>场景：</strong>乔纳森来到谷歌面试，遇到了比尔</p>
+                    <p><strong>关键对话：</strong>当比尔问"你能接受别人的指导吗？"时，乔纳森回答："这得看是谁来指导我。"</p>
+                    <p><strong>转折：</strong>比尔厉声说道："<span class="key-highlight">自作聪明的人都不会接受别人的指导。</span>"他站起身准备离开。</p>
+                </div>
+                <div class="citation-block scroll-reveal">
+                    <p>"教练会跟我说我不想听的话，给我看我不想看到的东西，这样我就能成为自己一直想要成为的人。"</p>
+                    <p class="citation-block__author">—— 汤姆·兰德里（达拉斯牛仔队传奇教练）</p>
+                </div>
+                <div class="content-section scroll-reveal">
+                    <p class="text-center accent-red" style="font-size: clamp(1.2rem, 2.5vw, 1.5rem); font-weight: 600;">这句话挽救了面试，乔纳森不仅得到了工作，还获得了他真正需要的教练</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 16: 原则12-16 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">沟通与反馈原则</h2>
+                <div class="insights-grid scroll-reveal">
+                    <div class="insight-item">
+                        <h4 class="accent-red">原则12</h4>
+                        <p><strong>练习自由式聆听</strong> - 全神贯注地倾听，提问找到真正的问题</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4 class="accent-red">原则13</h4>
+                        <p><strong>表述与事实之间没有差距</strong> - 保持无情的诚实和坦率</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4 class="accent-red">原则14</h4>
+                        <p><strong>不要把话塞进他们耳朵里</strong> - 讲故事并帮助引导</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4 class="accent-red">原则15</h4>
+                        <p><strong>做勇气的传播者</strong> - 比员工更相信他们自己</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4 class="accent-red">原则16</h4>
+                        <p><strong>展现完整的自我</strong> - 将完整身份带到工作中</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 17: 团队优先原则 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">团队优先原则</h2>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <div class="icon-display">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h3 class="text-center accent-red">原则17：团队优先</h3>
+                    <p class="text-center" style="font-size: clamp(1.3rem, 3vw, 1.8rem);">团队至上，所以在选人时最重要的是寻找<span class="key-highlight">团队优先</span>的态度</p>
+                </div>
+                <div class="content-section scroll-reveal">
+                    <h3 class="accent-red">原则18：先解决团队存在的问题，再解决问题本身</h3>
+                    <p>当面临问题或机会时，首先要确保有一个<span class="key-highlight">合适的团队</span>，而且这个团队正在<span class="subtle-emphasis">努力处理</span>这个问题或机会</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 18: 团队实践案例 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h3 class="tech-gradient-text scroll-reveal">实践案例：谷歌成本会议</h3>
+                <div class="case-study-block scroll-reveal">
+                    <p><strong>场景：</strong>在一次谷歌内部会议上</p>
+                    <p><strong>挑战：</strong>拉姆·施里拉姆忧虑地说："成本支出越来越高了！"</p>
+                    <p><strong>比尔的回应：</strong>"别担心，我们有<span class="key-highlight">最合适的团队</span>，他们正在解决这个问题。"</p>
+                    <p class="mb-0"><strong>洞察：</strong>"我从中学到了一些东西，比尔<span class="subtle-emphasis">没有一上来就解决问题本身</span>，他关心的是这个团队。" —— 拉姆</p>
+                </div>
+                <div class="citation-block scroll-reveal">
+                    <p>"在这个位置上，你比以往任何时候都更需要依靠别人。选好你的团队，千万要努力思考这个问题。"</p>
+                    <p class="citation-block__author">—— 比尔对桑达尔·皮查伊的建议（谷歌CEO）</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 19: 选人与配对 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">选人与配对策略</h2>
+                <div class="academic-grid academic-grid--dual">
+                    <div class="content-section scroll-reveal">
+                        <h3 class="accent-red">原则19：选对人</h3>
+                        <p>要寻找的<span class="key-highlight">首要特质</span>：</p>
+                        <ul>
+                            <li><span class="subtle-emphasis">聪明</span>和<span class="subtle-emphasis">有心</span></li>
+                            <li>快速学习的能力</li>
+                            <li>努力工作的意愿</li>
+                            <li>正直与毅力</li>
+                            <li>同理心</li>
+                            <li>团队优先的态度</li>
+                        </ul>
+                    </div>
+                    <div class="content-section scroll-reveal">
+                        <h3 class="accent-red">原则20：把人配对起来</h3>
+                        <p><span class="key-highlight">同事关系</span>至关重要且常常被忽视</p>
+                        <p>寻找机会让人们<span class="subtle-emphasis">配对完成项目或决策</span></p>
+                        <div class="divider"></div>
+                        <p class="text-center accent-red font-semibold">最后的收获：决策得到了优化，团队也变得更加强大</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 20: 同事反馈问卷 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">同事反馈问卷</h2>
+                <div class="content-section scroll-reveal">
+                    <h3 class="accent-red">核心表现评估</h3>
+                    <ul>
+                        <li>在本职岗位上拥有<span class="key-highlight">出色的表现</span></li>
+                        <li>展现出了<span class="key-highlight">世界级的领导力</span></li>
+                        <li>取得了最符合<span class="subtle-emphasis">公司利益</span>的成果</li>
+                        <li>通过创新或应用最佳实践，<span class="subtle-emphasis">扩展了业务范围</span></li>
+                        <li>有效地与同事合作，并在团队中倡导这一点</li>
+                        <li>在高级管理人员会议期间做出有效贡献</li>
+                    </ul>
+                </div>
+                <div class="academic-grid academic-grid--dual">
+                    <div class="content-section scroll-reveal">
+                        <h4 class="accent-red">产品主管评估</h4>
+                        <ul>
+                            <li>产品愿景</li>
+                            <li>产品质量</li>
+                            <li>产品执行</li>
+                        </ul>
+                    </div>
+                    <div class="content-section scroll-reveal">
+                        <h4 class="accent-red">开放式问题</h4>
+                        <p class="mb-sm">是什么使每一位高级副总裁与众不同？</p>
+                        <p class="mb-0">您会给每一位高级副总裁什么建议？</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 21: 原则21-24 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">问题解决与执行力</h2>
+                <div class="insights-grid scroll-reveal">
+                    <div class="research-card">
+                        <h4 class="accent-red">原则21</h4>
+                        <p><strong>把大家聚在一起</strong></p>
+                        <p class="mb-0">寻找机会让大家能共同完成项目和决策</p>
+                    </div>
+                    <div class="research-card">
+                        <h4 class="accent-red">原则22</h4>
+                        <p><strong>解决最大的问题</strong></p>
+                        <p class="mb-0">识别"房间里的大象"，将其放在首位</p>
+                    </div>
+                    <div class="research-card">
+                        <h4 class="accent-red">原则23</h4>
+                        <p><strong>不让抱怨持续太久</strong></p>
+                        <p class="mb-0">允许发泄但不要纠缠，尽快向前看</p>
+                    </div>
+                    <div class="research-card">
+                        <h4 class="accent-red">原则24</h4>
+                        <p><strong>赢得正确</strong></p>
+                        <p class="mb-0">以正确的方式取胜：承诺、团队合作和正直</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 22: 原则25-27 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">领导力的本质</h2>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <h3 class="accent-red">原则25：领导者必须领导</h3>
+                    <p>当情况变糟时，团队期待领导者展现更多的<span class="key-highlight">忠诚、承诺和果断</span></p>
+                </div>
+                <div class="content-section scroll-reveal">
+                    <h3 class="accent-red">原则26：填补人与人之间的沟通鸿沟</h3>
+                    <p>倾听、观察，并填补人与人之间的<span class="subtle-emphasis">沟通和理解差距</span></p>
+                </div>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <div class="icon-display">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="text-center accent-red">原则27：可以去爱</h3>
+                    <p class="text-center" style="font-size: clamp(1.2rem, 2.5vw, 1.5rem);">当你以<span class="key-highlight">爱</span>拥抱完整的人时，团队会变得更强大</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 23: 原则28-33 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">关怀与社区建设</h2>
+                <div class="insights-grid scroll-reveal">
+                    <div class="insight-item">
+                        <h4 class="accent-red">原则28</h4>
+                        <p><strong>关心人意味着真正关心人</strong> - 了解他们的家人和生活</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4 class="accent-red">原则29</h4>
+                        <p><strong>大声为人们的成功欢呼</strong> - 站起来展示对他们的热爱</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4 class="accent-red">原则30</h4>
+                        <p><strong>始终建设社区</strong> - 当人们相互连接时更强大</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4 class="accent-red">原则31</h4>
+                        <p><strong>帮助他人</strong> - 慷慨地分享你的时间和资源</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4 class="accent-red">原则32</h4>
+                        <p><strong>热爱创始人</strong> - 保护有愿景和热情的人</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4 class="accent-red">原则33</h4>
+                        <p><strong>随时随地建立关系</strong> - 抓住每个聊天机会</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 24: 第二章节封面 -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="icon-display scroll-reveal">
+                    <i class="fa-solid fa-question-circle"></i>
+                </div>
+                <h1 class="research-title tech-gradient-text text-center scroll-reveal">第二章</h1>
+                <h2 class="text-center scroll-reveal" style="border-bottom: none;">提问的艺术</h2>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 25: 提问的力量 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">提问的力量——激发思考</h2>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <div class="icon-display">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <p class="text-center" style="font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 2;"><span class="key-highlight">提问</span>是激发深度思考的最有力工具</p>
+                    <div class="divider divider--decorative"></div>
+                    <p class="text-center">通过<span class="subtle-emphasis">正确的提问</span>，可以帮助他人发现问题的本质，找到解决方案</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 26: 杰斐逊纪念堂案例-背景 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">案例分析：杰斐逊纪念堂墙面开裂</h2>
+                <div class="case-study-block scroll-reveal">
+                    <p><strong>背景：</strong>美国华盛顿的杰斐逊纪念堂因年深日久，墙面出现裂纹</p>
+                    <p><strong>初始解决方案：</strong>认为是<span class="key-highlight">酸雨侵蚀</span>导致，解决方案是喷刷修补墙面</p>
+                    <p><strong>结果：</strong>一段时间后，墙面<span class="subtle-emphasis">再次出现裂纹</span></p>
+                    <p class="mb-0"><strong>新发现：</strong>战略专家重新评估后发现，只有<span class="key-highlight">东面墙体</span>出现裂纹</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 27: 杰斐逊纪念堂案例-提问路径 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h3 class="tech-gradient-text scroll-reveal">战略专家的提问路径</h3>
+                <div class="process-flow scroll-reveal">
+                    <div class="process-step">为什么东面墙体开裂？</div>
+                    <div class="process-step">因为清洗次数最多</div>
+                    <div class="process-step">为什么清洗次数最多？</div>
+                    <div class="process-step">因为鸟粪最多</div>
+                    <div class="process-step">为什么鸟粪最多？</div>
+                </div>
+                <div class="process-flow scroll-reveal">
+                    <div class="process-step">因为蜘蛛最多</div>
+                    <div class="process-step">为什么蜘蛛最多？</div>
+                    <div class="process-step">因为飞虫最多</div>
+                    <div class="process-step">为什么飞虫最多？</div>
+                    <div class="process-step">东面日照充足</div>
+                </div>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <h3 class="text-center accent-red">最终解决方案</h3>
+                    <p class="text-center" style="font-size: clamp(1.3rem, 3vw, 1.8rem);">推迟开灯时间，从根本上解决问题</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 28: 开放式问题的价值 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">开放式问题的价值</h2>
+                <div class="insights-grid scroll-reveal">
+                    <div class="research-card">
+                        <div class="icon-display">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <h3 class="text-center accent-red">激起好奇心</h3>
+                    </div>
+                    <div class="research-card">
+                        <div class="icon-display">
+                            <i class="fa-solid fa-battery-full"></i>
+                        </div>
+                        <h3 class="text-center accent-red">调动资源状态</h3>
+                    </div>
+                    <div class="research-card">
+                        <div class="icon-display">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3 class="text-center accent-red">引发深层思考</h3>
+                    </div>
+                    <div class="research-card">
+                        <div class="icon-display">
+                            <i class="fa-solid fa-door-open"></i>
+                        </div>
+                        <h3 class="text-center accent-red">打开内在学习之门</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 29: 5F提问法介绍 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text text-center scroll-reveal">5F提问法</h2>
+                <div class="process-flow scroll-reveal">
+                    <div class="process-step">F1<br>事实<br>Fact</div>
+                    <div class="process-step">F2<br>感受<br>Feeling</div>
+                    <div class="process-step">F3<br>聚焦<br>Focus</div>
+                    <div class="process-step">F4<br>未来<br>Future</div>
+                    <div class="process-step">F5<br>收获<br>Find</div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 30: F1事实 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="scroll-reveal"><span class="accent-red">F1：</span>事实（Fact）</h2>
+                <div class="content-section scroll-reveal">
+                    <h3 class="accent-red">目的</h3>
+                    <p>了解难题相关的<span class="key-highlight">事实信息和数据</span>，找到难题痛点</p>
+                </div>
+                <div class="content-section scroll-reveal">
+                    <h3 class="accent-red">常用提问</h3>
+                    <ul>
+                        <li>请举出事实说明，你遇到了哪些困难？</li>
+                        <li>这件事情发生多长时间了？</li>
+                        <li>到目前为止，你已经做过了什么？</li>
+                        <li>你在这个问题上花了多少时间？</li>
+                        <li>这件事的<span class="subtle-emphasis">利益相关方</span>有哪些？</li>
+                        <li>你在这件事中担任了什么<span class="subtle-emphasis">角色与职责</span>？</li>
+                        <li>到目前为止，你和哪些人谈过了？</li>
+                        <li>你的客户/对方对你说了什么？</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 31: F2感受 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="scroll-reveal"><span class="accent-red">F2：</span>感受（Feeling）</h2>
+                <div class="content-section scroll-reveal">
+                    <h3 class="accent-red">目的</h3>
+                    <p>询问Owner和利益相关者的感受，表达<span class="key-highlight">同理</span>和建立<span class="key-highlight">连接信任</span>，获得难题更多深入信息</p>
+                </div>
+                <div class="content-section scroll-reveal">
+                    <h3 class="accent-red">常用提问</h3>
+                    <ul>
+                        <li>当听到这件事情，你的<span class="subtle-emphasis">感觉</span>如何？</li>
+                        <li>哪些方面让你感到<span class="subtle-emphasis">欣慰或高兴</span>？</li>
+                        <li>哪些方面让你感到<span class="subtle-emphasis">沮丧或不舒服</span>？</li>
+                        <li>你真正<span class="key-highlight">担心</span>的是什么？</li>
+                        <li>当有人对你的方案提出异议时，您的感觉如何？</li>
+                        <li>对方的感受是什么？</li>
+                        <li>对于这个问题，其他利益相关者的感受是什么？</li>
+                        <li>当时大家的<span class="subtle-emphasis">情绪反应</span>是什么？</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 32: F3聚焦 & F4未来 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">F3聚焦 & F4未来</h2>
+                <div class="academic-grid academic-grid--dual">
+                    <div class="content-section scroll-reveal">
+                        <h3 class="accent-red">F3：聚焦（Focus）</h3>
+                        <p class="mb-sm"><strong>目的：</strong>设定难题解决的目标，寻找解决方案和制定行动计划</p>
+                        <ul>
+                            <li>当出现了什么，你认为难题是被解决了？</li>
+                            <li>如果资金不是障碍，你还有哪些<span class="key-highlight">不同的创新方案</span>？</li>
+                            <li>有什么样的<span class="subtle-emphasis">可选方案</span>？</li>
+                            <li>你如何管理执行中的风险？</li>
+                            <li>你需要什么样的<span class="key-highlight">支持或帮助</span>？</li>
+                        </ul>
+                    </div>
+                    <div class="content-section scroll-reveal">
+                        <h3 class="accent-red">F4：未来（Future）</h3>
+                        <p class="mb-sm"><strong>目的：</strong>设定难题解决的目标，展望解决后的状态</p>
+                        <ul>
+                            <li>你能描述一下在<span class="key-highlight">未来六个月内</span>，事情会变成什么样子？</li>
+                            <li>当出现了什么你认为难题是被解决了？</li>
+                            <li>你接下来会做什么？</li>
+                            <li>你如何得到这些支持？</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 33: F5收获 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="scroll-reveal"><span class="accent-red">F5：</span>收获（Find）</h2>
+                <div class="content-section scroll-reveal">
+                    <h3 class="accent-red">目的</h3>
+                    <p>针对难题和研讨过程进行<span class="key-highlight">个人和团队学习反思</span>，促进<span class="key-highlight">双环学习</span>的发生</p>
+                </div>
+                <div class="content-section scroll-reveal">
+                    <h3 class="accent-red">常用提问</h3>
+                    <ul>
+                        <li>从刚才的问题讨论过程中，你有什么<span class="subtle-emphasis">新的发现</span>？</li>
+                        <li>从刚才研讨的流程和方法中，你<span class="subtle-emphasis">学到了什么</span>？</li>
+                        <li>你认为你的<span class="key-highlight">提问（聆听）质量</span>如何？</li>
+                        <li>你认为我们团队的提问（聆听）质量如何？</li>
+                        <li>在刚才的讨论中，我们团队哪里表现得好？</li>
+                        <li>假如重来一次，我们团队可以做的<span class="key-highlight">改变</span>是什么？</li>
+                        <li>你如何将本次研讨的<span class="subtle-emphasis">学习收获应用到工作中</span>？</li>
+                        <li>如何在你的团队/组织中培养<span class="key-highlight">提问式文化</span>？</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 34: 重新定义问题 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">重新定义问题</h2>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <h3 class="text-center accent-red">换框的力量——转念顿悟</h3>
+                    <p class="text-center" style="font-size: clamp(1.2rem, 2.5vw, 1.5rem);">透过难题表象，找出<span class="key-highlight">真正难题</span></p>
+                    <p class="text-center">从Q1到Q2，到Qn</p>
+                    <div class="divider divider--decorative"></div>
+                    <p class="text-center" style="font-size: clamp(1.3rem, 3vw, 1.8rem); color: var(--primary-red); font-weight: 600;">格式：我如何________？</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 35: 四层次重新定义问题 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">四层次重新定义问题</h2>
+                <div class="content-section scroll-reveal">
+                    <p class="text-center mb-sm" style="font-size: clamp(1.1rem, 2.5vw, 1.3rem); color: var(--dark-gray);">以"<span class="key-highlight">如何做好00后员工激励？</span>"为例</p>
+                </div>
+                <div class="insights-grid scroll-reveal">
+                    <div class="research-card">
+                        <h3 class="accent-red">1. 复印式重构</h3>
+                        <p class="mb-0">如何找到00后员工激励的办法？</p>
+                    </div>
+                    <div class="research-card">
+                        <h3 class="accent-red">2. 分解式重构</h3>
+                        <ul class="mb-0">
+                            <li>如何做00后员工的精神激励？</li>
+                            <li>如何做知识类员工的精神激励？</li>
+                            <li>如何做营销类员工的精神激励？</li>
+                        </ul>
+                    </div>
+                    <div class="research-card">
+                        <h3 class="accent-red">3. 剖析式重构</h3>
+                        <p class="mb-0">如何了解00后员工的需求？</p>
+                    </div>
+                    <div class="research-card">
+                        <h3 class="accent-red">4. 内省式重构</h3>
+                        <p class="mb-0">如何加速角色转型，成为一个<span class="key-highlight">教练型的管理者</span>？</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 36: 第三章节封面 -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="icon-display scroll-reveal">
+                    <i class="fa-solid fa-ear-listen"></i>
+                </div>
+                <h1 class="research-title tech-gradient-text text-center scroll-reveal">第三章</h1>
+                <h2 class="text-center scroll-reveal" style="border-bottom: none;">聆听的艺术</h2>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 37: 聆听等级信息表 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">聆听等级信息表</h2>
+                <div class="content-section scroll-reveal">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>等级</th>
+                                <th>名称</th>
+                                <th>核心表现</th>
+                                <th>负面影响/局限</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>"不"聆听</td>
+                                <td>忙别的、不看对方、先入为主</td>
+                                <td>对方思路中断，交流质量极低</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>"正确答案"聆听</td>
+                                <td>预设了答案，通过提问引导对方说出</td>
+                                <td>对方感到沮丧，教练成了"专家"</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>"预知"聆听</td>
+                                <td>频频点头，自以为知道对方要说什么</td>
+                                <td>屏蔽了新鲜信息，忽略了情绪细节</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>"准确"聆听</td>
+                                <td>只听字面意思，忽略语调和情感</td>
+                                <td>缺乏深度和亲密度，看不到"人"</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>"视角"聆听</td>
+                                <td>感同身受，试图进入对方的世界</td>
+                                <td>虽有亲和力，但容易限制好奇心</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>"积极"聆听</td>
+                                <td>听能量、听言外之意、观察肢体语言</td>
+                                <td>真正同在，能精准回放对方用语</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 38: 最高级别的聆听 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">最高级别的聆听：积极聆听</h2>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <div class="icon-display">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-center accent-red">核心要求</h3>
+                    <div class="insights-grid">
+                        <div class="insight-item">
+                            <p class="mb-0"><i class="fa-solid fa-bolt accent-red"></i> 听<span class="key-highlight">能量变化</span></p>
+                        </div>
+                        <div class="insight-item">
+                            <p class="mb-0"><i class="fa-solid fa-comments accent-red"></i> 听<span class="key-highlight">言外之意</span></p>
+                        </div>
+                        <div class="insight-item">
+                            <p class="mb-0"><i class="fa-solid fa-person accent-red"></i> 观察<span class="key-highlight">肢体语言</span></p>
+                        </div>
+                        <div class="insight-item">
+                            <p class="mb-0"><i class="fa-solid fa-handshake accent-red"></i> 真正与对方<span class="key-highlight">同在</span></p>
+                        </div>
+                        <div class="insight-item">
+                            <p class="mb-0"><i class="fa-solid fa-rotate accent-red"></i> 能<span class="key-highlight">精准回放</span>对方的用语</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 39: 第四章节封面 -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="icon-display scroll-reveal">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h1 class="research-title tech-gradient-text text-center scroll-reveal">第四章</h1>
+                <h2 class="text-center scroll-reveal" style="border-bottom: none;">沟通的艺术</h2>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 40: 沟通的四个场域 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">沟通的四个场域</h2>
+                <div class="content-section scroll-reveal">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>层级</th>
+                                <th>场域</th>
+                                <th>特征</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><strong>下载：礼节交谈</strong></td>
+                                <td>为取悦他人而谈礼貌的客套话，空洞的言辞。自我封闭系统（没有说出心中所想）</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><strong>争论：强硬交谈</strong></td>
+                                <td>从我所想而谈，各抒己见。我即我观点。适应性系统（说出心中所想）</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><strong>对话：反思式探寻</strong></td>
+                                <td>把自己视为整体的一部分而谈。从维护自己观点到探询对方观点。自我反思性系统（反思自己作为整体的一部分）</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td><strong>自然流现：本质的生成流</strong></td>
+                                <td>从正在生成的一切而谈。静默、集体创造力、心流。生成性系统（身体转换，真实自我）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 41: 沟通的最高境界 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">沟通的最高境界</h2>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <div class="icon-display">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h3 class="text-center accent-red">自然流现</h3>
+                    <p class="text-center" style="font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 2;">在<span class="key-highlight">静默</span>和<span class="key-highlight">集体创造力</span>中</p>
+                    <p class="text-center" style="font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 2;">让<span class="subtle-emphasis">真实的自我</span>和<span class="subtle-emphasis">集体智慧</span>自然涌现</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 42: 第五章节封面 -->
+        <section class="slide">
+            <div class="slide-content">
+                <div class="icon-display scroll-reveal">
+                    <i class="fa-solid fa-people-roof"></i>
+                </div>
+                <h1 class="research-title tech-gradient-text text-center scroll-reveal">第五章</h1>
+                <h2 class="text-center scroll-reveal" style="border-bottom: none;">私董会助力深度思考</h2>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 43: 私董会方程式 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">私董会方程式</h2>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <h3 class="text-center accent-red">方程式1</h3>
+                    <p class="text-center" style="font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; margin: var(--spacing-xl) 0;">L = P + Q</p>
+                    <ul>
+                        <li><strong class="accent-red">L (Learning)</strong>：学习</li>
+                        <li><strong class="accent-red">P (Programmed Knowledge)</strong>：编程性知识</li>
+                        <li><strong class="accent-red">Q (Questioning Insight)</strong>：质疑性洞察</li>
+                    </ul>
+                </div>
+                <div class="content-section scroll-reveal">
+                    <h3 class="text-center accent-red">方程式2</h3>
+                    <p class="text-center" style="font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; margin: var(--spacing-xl) 0;">L = Q1 + P + Q2</p>
+                    <ul>
+                        <li><strong class="accent-red">Q1</strong>：面对机遇和挑战所提出的<span class="key-highlight">初级问题</span></li>
+                        <li><strong class="accent-red">P</strong>：获得解决这类初级问题的知识——有目的性的学习</li>
+                        <li><strong class="accent-red">Q2</strong>：通过知识P的学习，引发对于问题本质的认识，从而提出<span class="key-highlight">更深层次的问题</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 44: 完整方程式 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text text-center scroll-reveal">完整方程式</h2>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <div class="icon-display">
+                        <i class="fa-solid fa-equals"></i>
+                    </div>
+                    <p class="text-center" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: bold; color: var(--primary-red); margin: var(--spacing-2xl) 0;">L = P + Q + A + R</p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 45: 传统研讨会 vs 私董会 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">传统研讨会 vs 开心私董会流程</h2>
+                <div class="comparison-grid scroll-reveal">
+                    <div class="comparison-item">
+                        <h4>传统研讨会流程</h4>
+                        <div class="process-flow" style="flex-direction: column;">
+                            <div class="process-step">提出困惑</div>
+                            <div class="process-step">分享建议</div>
+                        </div>
+                    </div>
+                    <div class="comparison-item">
+                        <h4>开心私董会流程</h4>
+                        <div class="process-flow" style="flex-direction: column;">
+                            <div class="process-step">提出困惑</div>
+                            <div class="process-step">难题阐述</div>
+                            <div class="process-step">提问探究</div>
+                            <div class="process-step">重新定义</div>
+                            <div class="process-step">分享建议</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 46: 提出问题的三种方式 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">提出问题的三种方式</h2>
+                <div class="insights-grid scroll-reveal">
+                    <div class="research-card">
+                        <div class="icon-display">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                        </div>
+                        <h3 class="text-center accent-red">问题方式</h3>
+                        <p class="text-center mb-0">组织系统中的这个环节出了状况，它的运作是<span class="key-highlight">无效的</span></p>
+                    </div>
+                    <div class="research-card">
+                        <div class="icon-display">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-center accent-red">目标方式</h3>
+                        <p class="text-center mb-0">我们想要达到这些<span class="key-highlight">明确的结果</span></p>
+                    </div>
+                    <div class="research-card">
+                        <div class="icon-display">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <h3 class="text-center accent-red">方案方式</h3>
+                        <p class="text-center mb-0">我们需要找到或创造某种<span class="key-highlight">方式</span>（才能达到某个具体的结果）</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 47: 介入方法 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text scroll-reveal">介入方法</h2>
+                <div class="academic-grid academic-grid--dual">
+                    <div class="content-section scroll-reveal">
+                        <h3 class="accent-red">从目标推出问题（目标→问题）</h3>
+                        <p class="mb-sm"><strong>关键问题：</strong></p>
+                        <ul>
+                            <li>你想要的哪部分结果在目前的状况里是<span class="key-highlight">缺失的</span>？</li>
+                            <li>如果能对目前的问题做出<span class="subtle-emphasis">改变</span>，会是什么样子？</li>
+                            <li>你想要对当下的问题做怎样的<span class="subtle-emphasis">增进、修正或者消除</span>？</li>
+                        </ul>
+                    </div>
+                    <div class="content-section scroll-reveal">
+                        <h3 class="accent-red">从方案推出问题（方案→问题）</h3>
+                        <p class="mb-sm"><strong>关键问题：</strong></p>
+                        <ul>
+                            <li>如果我们执行这个方案，哪个问题目前能得到<span class="key-highlight">改善</span>？</li>
+                            <li>提出的这个行动计划是为了<span class="subtle-emphasis">解决什么问题</span>？</li>
+                            <li>如果我们付诸行动的话，可能会遇到什么<span class="subtle-emphasis">其他的问题</span>？</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 48: 联系方式 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2 class="tech-gradient-text text-center scroll-reveal">联系方式</h2>
+                <div class="content-section content-section--featured scroll-reveal">
+                    <div class="icon-display">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <h3 class="text-center accent-red">如需私董会赋能服务，请联系：</h3>
+                    <p class="text-center" style="font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; margin-top: var(--spacing-xl);">电话/微信：<span class="accent-red">13905169993</span></p>
+                </div>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+        <!-- Slide 49: 致谢页 -->
+        <section class="slide title-slide">
+            <div class="slide-content">
+                <div class="icon-display scroll-reveal">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <h1 class="research-title tech-gradient-text scroll-reveal">感谢聆听</h1>
+                <p class="scroll-reveal" style="font-size: clamp(1.2rem, 2.5vw, 1.5rem); color: var(--dark-gray); margin-top: var(--spacing-xl);">华图增长冲刺工作坊私董会</p>
+                <p class="scroll-reveal" style="font-size: clamp(1rem, 2vw, 1.2rem); color: var(--elegant-gray);">2026年01月30日</p>
+            </div>
+            <div class="slide-logo no-print">
+                <img src="https://cdn.jsdelivr.net/gh/iheroing/picstore/img/%E5%8D%8E%E5%9B%BE%E6%95%99%E8%82%B22025%E6%96%B0%20logo.png" alt="华图教育 Logo">
+            </div>
+        </section>
+
+    </main>
+
+    <canvas id="drawingCanvas" class="no-print"></canvas>
+    <div id="laserPointer" class="no-print"></div>
+    <div id="spotlightOverlay" class="no-print"></div>
+    <div id="blackoutScreen" class="no-print hidden"></div>
+    <div id="whiteoutScreen" class="no-print hidden"></div>
+
+    <nav class="navigation-controls no-print auto-hide-ui">
+        <button class="nav-btn" id="prevBtn" onclick="previousSlide()" title="上一页 (←/↑)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()" title="下一页 (→/↓)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    </nav>
+
+    <div class="thumbnails-container-wrapper no-print auto-hide-ui" id="thumbnailsWrapper">
+        <nav class="slide-thumbnails" id="slideThumbnails"></nav>
+    </div>
+
+    <script>
+        let currentSlide = 0, totalSlides = 0, fontScale = 1;
+        let hideUITimeout, isMouseMoving = false;
+        let isLaserOn = false, isDrawingMode = false, isSpotlightOn = false, isErasing = false, isDrawing = false;
+        let lastX = 0, lastY = 0;
+        let drawingCanvas, ctx;
+        let laserPointer, spotlightOverlay;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializePresentation();
+            setupClassroomTools();
+            adjustToolbarHeight();
+            optimizeContentDisplay();
+        });
+
+        function initializePresentation() {
+            totalSlides = document.querySelectorAll('.slide').length;
+            if (totalSlides === 0) {
+                const loading = document.getElementById('loadingIndicator');
+                if(loading) { loading.style.opacity = '0'; setTimeout(() => loading.style.display = 'none', 500); }
+                return;
+            }
+            document.querySelector('.total-slides').textContent = totalSlides;
+            const thumbnailsContainer = document.getElementById('slideThumbnails');
+            thumbnailsContainer.innerHTML = '';
+            for(let i = 1; i <= totalSlides; i++) { thumbnailsContainer.innerHTML += `<button class="thumbnail-btn" onclick="goToSlide(${i-1})" title="第 ${i} 页">${i}</button>`; }
+            goToSlide(0, true);
+            setupEventListeners();
+            setupAutoHideUI();
+            updateThumbnailScrollIndicators();
+            const loading = document.getElementById('loadingIndicator');
+            if(loading) { loading.style.opacity = '0'; setTimeout(() => loading.style.display = 'none', 500); }
+        }
+
+        function goToSlide(slideIndex, isInitial = false) { 
+            if (slideIndex < 0 || slideIndex >= totalSlides) return;
+            if (ctx && !isInitial) { ctx.clearRect(0, 0, drawingCanvas.width, drawingCanvas.height); }
+            currentSlide = slideIndex; 
+            document.querySelectorAll('.slide').forEach((slide, index) => { slide.classList.toggle('active-slide', index === currentSlide); }); 
+            updateUI(); 
+            if (!isInitial) animateCurrentSlide(); 
+        }
+
+        function nextSlide() { if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1); }
+        function previousSlide() { if (currentSlide > 0) goToSlide(currentSlide - 1); }
+
+        function updateUI() { 
+            if(totalSlides === 0) return;
+            document.querySelector('.current-slide').textContent = currentSlide + 1; 
+            document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`; 
+            document.getElementById('prevBtn').disabled = currentSlide === 0; 
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1; 
+            document.querySelectorAll('.thumbnail-btn').forEach((btn, index) => btn.classList.toggle('active', index === currentSlide));
+            const activeThumbnail = document.querySelector('.thumbnail-btn.active');
+            if (activeThumbnail) { activeThumbnail.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }
+        }
+
+        function animateCurrentSlide() { 
+            const animatedElements = document.querySelectorAll('.slide.active-slide .scroll-reveal'); 
+            animatedElements.forEach(el => el.classList.remove('revealed')); 
+            setTimeout(() => { animatedElements.forEach((el, index) => { setTimeout(() => el.classList.add('revealed'), index * 100); }); }, 100); 
+        }
+
+        function setupEventListeners() { 
+            document.addEventListener('keydown', e => { 
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+                const keyMap = { ArrowRight: nextSlide, ArrowDown: nextSlide, ' ': nextSlide, PageDown: nextSlide, ArrowLeft: previousSlide, ArrowUp: previousSlide, PageUp: previousSlide, Home: () => goToSlide(0), End: () => goToSlide(totalSlides - 1), f: toggleFullscreen };
+                if (keyMap[e.key]) { e.preventDefault(); keyMap[e.key](); }
+                const toolKeyMap = { l: toggleLaser, d: toggleDrawing, s: toggleSpotlight, b: toggleBlackoutScreen, w: toggleWhiteoutScreen, e: setEraser };
+                const toolKey = e.key.toLowerCase();
+                if(toolKeyMap[toolKey]) { e.preventDefault(); toolKeyMap[toolKey](); }
+                if (e.ctrlKey || e.metaKey) {
+                    if(e.key === 'p') { e.preventDefault(); window.print(); }
+                    if(e.key === '=') { e.preventDefault(); updateFontSize(fontScale + 0.1); }
+                    if(e.key === '-') { e.preventDefault(); updateFontSize(fontScale - 0.1); }
+                }
+            }); 
+            document.getElementById('font-increase-btn').addEventListener('click', () => updateFontSize(fontScale + 0.1)); 
+            document.getElementById('font-decrease-btn').addEventListener('click', () => updateFontSize(fontScale - 0.1));
+            document.getElementById('print-btn').addEventListener('click', () => window.print());
+            document.getElementById('fullscreen-btn').addEventListener('click', toggleFullscreen);
+            document.getElementById('tools-toggle-btn').addEventListener('click', () => document.getElementById('unified-tools-panel').classList.toggle('is-open'));
+            document.getElementById('slideThumbnails').addEventListener('scroll', updateThumbnailScrollIndicators);
+            window.addEventListener('resize', () => { resizeCanvas(); updateThumbnailScrollIndicators(); adjustToolbarHeight(); optimizeContentDisplay(); });
+        }
+
+        function setupAutoHideUI() { 
+            const AUTO_HIDE_DELAY = 1500;
+            document.body.addEventListener('mousemove', () => { showUI(); isMouseMoving = true; clearTimeout(hideUITimeout); hideUITimeout = setTimeout(() => { isMouseMoving = false; hideUI(); }, AUTO_HIDE_DELAY); }); 
+            document.body.addEventListener('mouseleave', () => hideUI()); showUI(); setTimeout(() => { if (!isMouseMoving) hideUI(); }, AUTO_HIDE_DELAY); 
+        }
+
+        function showUI() { document.querySelectorAll('.auto-hide-ui').forEach(el => el.classList.add('show')); }
+        function hideUI() { 
+            if (!isDrawingMode) {
+                document.querySelectorAll('.auto-hide-ui').forEach(el => el.classList.remove('show')); 
+                document.getElementById('unified-tools-panel').classList.remove('is-open');
+            }
+        }
+
+        function updateFontSize(newScale) { fontScale = Math.max(0.7, Math.min(1.5, newScale)); document.documentElement.style.fontSize = `${16 * fontScale}px`; }
+
+        function toggleFullscreen() { 
+            if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(err => console.error(err)); } 
+            else { document.exitFullscreen(); } 
+        }
+
+        document.addEventListener('fullscreenchange', () => { 
+            const isFullscreen = !!document.fullscreenElement; 
+            document.querySelector('.fullscreen-icon--enter').style.display = isFullscreen ? 'none' : 'inline-block';
+            document.querySelector('.fullscreen-icon--exit').style.display = isFullscreen ? 'inline-block' : 'none';
+        });
+
+        function updateThumbnailScrollIndicators() {
+            const container = document.getElementById('slideThumbnails');
+            const wrapper = document.getElementById('thumbnailsWrapper');
+            if (!container || !wrapper) return;
+            const isScrollable = container.scrollWidth > container.clientWidth;
+            wrapper.style.setProperty('--before-opacity', isScrollable && container.scrollLeft > 10 ? '1' : '0');
+            wrapper.style.setProperty('--after-opacity', isScrollable && container.scrollLeft + container.clientWidth < container.scrollWidth - 10 ? '1' : '0');
+        }
+
+        function adjustToolbarHeight() {
+            const toolsWrapper = document.querySelector('.tools-content-wrapper');
+            if (!toolsWrapper) return;
+            const toolButtons = toolsWrapper.querySelectorAll('.tool-btn, hr');
+            const buttonHeight = 48;
+            const gap = 8;
+            const padding = 24;
+            const totalHeight = (toolButtons.length * buttonHeight) + ((toolButtons.length - 1) * gap) + padding;
+            toolsWrapper.style.setProperty('--calculated-height', `${Math.min(totalHeight, window.innerHeight * 0.8)}px`);
+        }
+
+        function optimizeContentDisplay() {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => {
+                const content = slide.querySelector('.slide-content');
+                if (content && content.scrollHeight > content.clientHeight) {
+                    content.classList.add('has-scroll');
+                }
+            });
+        }
+
+        function setupClassroomTools() {
+            laserPointer = document.getElementById('laserPointer');
+            spotlightOverlay = document.getElementById('spotlightOverlay');
+            drawingCanvas = document.getElementById('drawingCanvas');
+            ctx = drawingCanvas.getContext('2d');
+            resizeCanvas();
+            document.getElementById('laser-btn').addEventListener('click', toggleLaser);
+            document.getElementById('draw-btn').addEventListener('click', toggleDrawing);
+            document.getElementById('spotlight-btn').addEventListener('click', toggleSpotlight);
+            document.getElementById('eraser-btn').addEventListener('click', setEraser);
+            document.getElementById('clear-canvas-btn').addEventListener('click', () => ctx.clearRect(0, 0, drawingCanvas.width, drawingCanvas.height));
+            document.addEventListener('mousemove', handleToolMove);
+            drawingCanvas.addEventListener('mousedown', startDrawing);
+            drawingCanvas.addEventListener('mousemove', drawOnCanvas);
+            drawingCanvas.addEventListener('mouseup', stopDrawing);
+            drawingCanvas.addEventListener('mouseout', stopDrawing);
+        }
+
+        function disableAllTools(exceptButton = null) {
+            isLaserOn = isDrawingMode = isSpotlightOn = isErasing = false;
+            laserPointer.style.display = 'none';
+            spotlightOverlay.style.display = 'none';
+            drawingCanvas.classList.remove('active');
+            document.body.style.cursor = 'default';
+            document.querySelectorAll('.tool-btn').forEach(btn => { if(btn !== exceptButton && btn.id !== 'tools-toggle-btn') btn.classList.remove('active'); });
+        }
+
+        function toggleTool(toolState, toolName, activationFn, deactivationFn) {
+            const button = document.getElementById(`${toolName}-btn`);
+            const wasActive = toolState;
+            disableAllTools(button);
+            if (!wasActive) { if (activationFn) activationFn(); button.classList.add('active'); return true; } 
+            else { if (deactivationFn) deactivationFn(); return false; }
+        }
+
+        function toggleLaser() { isLaserOn = toggleTool(isLaserOn, 'laser', () => { laserPointer.style.display = 'block'; document.body.style.cursor = 'none'; }); }
+        function toggleSpotlight() { isSpotlightOn = toggleTool(isSpotlightOn, 'spotlight', () => { spotlightOverlay.style.display = 'block'; document.body.style.cursor = 'none'; }); }
+        function toggleDrawing() { isDrawingMode = toggleTool(isDrawingMode, 'draw', () => { isErasing = false; drawingCanvas.classList.add('active'); ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(197, 48, 48, 0.9)'; }); }
+        function setEraser() {
+            if(!isDrawingMode && !isErasing) { toggleDrawing(); }
+            isErasing = toggleTool(isErasing, 'eraser', () => { isDrawingMode = true; drawingCanvas.classList.add('active'); ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 25; document.getElementById('draw-btn').classList.remove('active'); }, () => { if(isDrawingMode) toggleDrawing(); });
+        }
+
+        function handleToolMove(e) {
+            if (isLaserOn) { laserPointer.style.left = `${e.clientX}px`; laserPointer.style.top = `${e.clientY}px`; }
+            if (isSpotlightOn) { spotlightOverlay.style.background = `radial-gradient(circle at ${e.clientX}px ${e.clientY}px, transparent 120px, rgba(0,0,0,0.8) 150px)`; }
+        }
+
+        function startDrawing(e) { if (!isDrawingMode) return; isDrawing = true; [lastX, lastY] = [e.offsetX, e.offsetY]; }
+        function drawOnCanvas(e) { if (!isDrawing) return; ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); [lastX, lastY] = [e.offsetX, e.offsetY]; }
+        function stopDrawing() { isDrawing = false; }
+
+        function resizeCanvas() {
+            if(!drawingCanvas) return;
+            const imageData = ctx.getImageData(0, 0, drawingCanvas.width, drawingCanvas.height);
+            drawingCanvas.width = window.innerWidth;
+            drawingCanvas.height = window.innerHeight;
+            ctx.putImageData(imageData, 0, 0);
+            ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+            ctx.lineWidth = isErasing ? 25 : 5;
+            ctx.globalCompositeOperation = isErasing ? 'destination-out' : 'source-over';
+            ctx.strokeStyle = 'rgba(197, 48, 48, 0.9)';
+        }
+
+        function toggleBlackoutScreen() { document.getElementById('blackoutScreen').classList.toggle('hidden'); }
+        function toggleWhiteoutScreen() { document.getElementById('whiteoutScreen').classList.toggle('hidden'); }
+    </script>
+</body>
+</html>
+
